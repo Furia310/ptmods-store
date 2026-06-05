@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Equipa | PT MODS Admin</title>
+    <link rel="icon" type="image/png" href="/uploads/logo.png">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-body">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+        <div class="sidebar-header">
+            <img src="/uploads/logo.png" alt="Logo">
+            <h2>PT MODS <span style="color: var(--primary);">Admin</span></h2>
+        </div>
+        <div class="sidebar-menu">
+            <ul>
+                <li><a href="/admin/index.html">📊 Dashboard</a></li>
+                <li><a href="/admin/models.html">🚗 Gerir Modelos</a></li>
+                <li id="menu-team" style="display:none;"><a href="/admin/team.html" class="active">👥 Gestão de Equipa</a></li>
+                <li id="menu-logs" style="display:none;"><a href="/admin/logs.html">📜 Logs de Vendas</a></li>
+            </ul>
+        </div>
+        <div class="sidebar-footer">
+            <a href="#" id="logout-btn">🚪 Terminar Sessão</a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        <header class="admin-header">
+            <h2 style="font-family: 'Outfit', sans-serif; margin: 0;">Gestão de Equipa <span style="font-size: 0.9rem; color: var(--primary);">(Fundador)</span></h2>
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <span id="user-greeting" style="font-weight: 500;">Olá!</span>
+            </div>
+        </header>
+
+        <div class="admin-content" id="founder-only-content" style="display: none;">
+            <div class="admin-card">
+                <h3>Adicionar Membro à Equipa</h3>
+                <form id="add-user-form">
+                    <div class="form-group">
+                        <label>Nome de Utilizador *</label>
+                        <input type="text" id="new-user-name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Palavra-passe *</label>
+                        <input type="password" id="new-user-pass" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Cargo *</label>
+                        <select id="new-user-role" class="form-control" style="cursor: pointer;">
+                            <option value="seller">Vendedor (Sellers)</option>
+                            <option value="founder">Fundador (Founder)</option>
+                            <option value="developer">Developer (Acesso Total)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Criar Conta</button>
+                </form>
+                <p id="user-status" class="status-msg"></p>
+            </div>
+
+            <div class="admin-card">
+                <h3>Membros Atuais</h3>
+                <div id="admin-users-list" class="data-list">
+                    Carregando...
+                </div>
+            </div>
+        </div>
+
+        <div class="admin-content" id="no-access-content" style="display: none;">
+            <div class="admin-card" style="text-align: center; padding: 60px 20px;">
+                <h2 style="color: #ff4444;">Acesso Negado</h2>
+                <p>Apenas os Fundadores têm acesso a esta página.</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/admin_panel.js"></script>
+</body>
+</html>

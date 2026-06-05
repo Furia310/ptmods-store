@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerir Modelos | PT MODS Admin</title>
+    <link rel="icon" type="image/png" href="/uploads/logo.png">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-body">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+        <div class="sidebar-header">
+            <img src="/uploads/logo.png" alt="Logo">
+            <h2>PT MODS <span style="color: var(--primary);">Admin</span></h2>
+        </div>
+        <div class="sidebar-menu">
+            <ul>
+                <li><a href="/admin/index.html">📊 Dashboard</a></li>
+                <li><a href="/admin/models.html" class="active">🚗 Gerir Modelos</a></li>
+                <li id="menu-team" style="display:none;"><a href="/admin/team.html">👥 Gestão de Equipa</a></li>
+                <li id="menu-logs" style="display:none;"><a href="/admin/logs.html">📜 Logs de Vendas</a></li>
+            </ul>
+        </div>
+        <div class="sidebar-footer">
+            <a href="#" id="logout-btn">🚪 Terminar Sessão</a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        <header class="admin-header">
+            <h2 style="font-family: 'Outfit', sans-serif; margin: 0;">Gerir Modelos</h2>
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <span id="user-greeting" style="font-weight: 500;">Olá!</span>
+            </div>
+        </header>
+
+        <div class="admin-content">
+            <div class="admin-card">
+                <h3>Adicionar Novo Modelo</h3>
+                <form id="add-model-form">
+                    <div class="form-group">
+                        <label>Nome do Modelo *</label>
+                        <input type="text" id="model-name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Descrição</label>
+                        <textarea id="model-desc" class="form-control" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Preço em Robux (0 para Grátis) *</label>
+                        <input type="number" id="model-price" class="form-control" value="0" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label>ID da Gamepass (Roblox) *</label>
+                        <input type="text" id="model-gamepass" class="form-control" placeholder="Ex: 12345678" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Ficheiro do Modelo (.rbxm) *</label>
+                        <input type="file" id="model-rbxm" accept=".rbxm" style="color: var(--text-muted);" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Imagens (A primeira selecionada será a Capa)</label>
+                        <input type="file" id="model-images" accept="image/*" multiple style="color: var(--text-muted);" required>
+                        <input type="hidden" id="cover-index" value="0">
+                        <div id="image-previews" style="display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap;"></div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Adicionar Modelo</button>
+                </form>
+                <p id="add-status" class="status-msg"></p>
+            </div>
+
+            <div class="admin-card">
+                <h3>Modelos Atuais na Loja</h3>
+                <div id="admin-models-list" class="data-list">
+                    Carregando...
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/admin_panel.js"></script>
+</body>
+</html>

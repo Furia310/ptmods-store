@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Nós | PT MODS</title>
+    <meta name="description" content="Conhece a missão e a equipa por trás da PT MODS.">
+    <link rel="icon" type="image/png" href="/uploads/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container nav-content">
+            <a href="/" class="logo-link">
+                <img src="/uploads/logo.png" alt="PT MODS">
+                <span class="logo-text">PT <span class="highlight">MODS</span></span>
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="/">Início</a></li>
+                <li><a href="/#modelos">Modelos</a></li>
+                <li><a href="/sobre.html" style="color: var(--primary);">Sobre Nós</a></li>
+                <li><a href="/termos.html">Termos</a></li>
+                <li><a href="/faq.html">FAQ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero" style="min-height: 50vh; padding-top: 120px; padding-bottom: 60px;">
+        <div class="hero-content">
+            <h2>Quem <span>Somos</span></h2>
+            <p>Conhece a equipa que eleva o teu servidor.</p>
+        </div>
+        <div class="hero-bg-anim"></div>
+    </header>
+
+    <main class="container section">
+        <div class="content-card">
+            <h3>🎯 A Nossa Missão</h3>
+            <p>
+                A <strong style="color: var(--primary);">PT MODS</strong> nasceu da paixão pelo desenvolvimento e do desejo de elevar a qualidade do roleplay em Portugal. O nosso objetivo primordial é fornecer modelos, scripts e recursos para Roblox com um nível de detalhe ímpar e uma otimização irrepreensível. Compreendemos que o desempenho é crucial para a experiência dos jogadores e, por isso, cada projeto nosso é rigorosamente testado para garantir a máxima fluidez no teu servidor.
+            </p>
+            
+            <h3>⭐ Porquê Escolher a PT MODS?</h3>
+            <ul>
+                <li><strong>Qualidade de Excelência:</strong> Modelos meticulosamente desenhados e texturizados, aliados a código limpo e otimizado (zero lag).</li>
+                <li><strong>Suporte Dedicado:</strong> Através da nossa comunidade no Discord, oferecemos acompanhamento contínuo e resolução rápida de qualquer eventualidade.</li>
+                <li><strong>Inovação Constante:</strong> Acompanhamos as mais recentes atualizações do Roblox Studio, garantindo que os nossos produtos permanecem seguros, funcionais e na vanguarda tecnológica.</li>
+            </ul>
+
+            <h3>💬 Apoio e Contacto</h3>
+            <p>
+                A tua satisfação é a nossa prioridade. Para esclarecimento de dúvidas comerciais, questões técnicas ou pedidos personalizados, convidamos-te a abrir um ticket no nosso servidor de Discord. A nossa equipa de suporte está sempre pronta para ajudar com o maior profissionalismo.
+            </p>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2026 PT MODS. Todos os direitos reservados.</p>
+            <div class="footer-links">
+                <a href="/sobre.html">Sobre Nós</a>
+                <a href="/termos.html">Termos</a>
+                <a href="/faq.html">FAQ</a>
+            </div>
+            <p class="admin-link"><a href="/admin/login.html">Painel de Administração</a></p>
+        </div>
+    </footer>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 40));
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+        hamburger.addEventListener('click', () => { hamburger.classList.toggle('active'); navLinks.classList.toggle('active'); });
+        navLinks.querySelectorAll('a').forEach(l => l.addEventListener('click', () => { hamburger.classList.remove('active'); navLinks.classList.remove('active'); }));
+    </script>
+</body>
+</html>

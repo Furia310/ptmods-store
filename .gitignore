@@ -1,0 +1,22 @@
+# Dependências
+node_modules/
+
+# Ficheiros de Base de Dados (Não devem ir para o Github de origem)
+database.sqlite
+
+# Ficheiros Confidenciais
+.env
+.env.local
+
+# Ficheiros de Upload (Os uploads devem ser persistentes no servidor, não no código)
+public/uploads/*
+!public/uploads/logo.png
+secure_uploads/*
+!secure_uploads/.gitkeep
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.system_generated/
+scratch/

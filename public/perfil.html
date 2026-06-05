@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O Meu Perfil | PT MODS</title>
+    <link rel="icon" type="image/png" href="/uploads/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .profile-container {
+            display: flex;
+            min-height: 70vh;
+            margin-top: 100px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-card {
+            background: var(--surface);
+            backdrop-filter: blur(20px);
+            padding: 48px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            width: 100%;
+            max-width: 500px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--primary), var(--secondary));
+        }
+
+        .profile-card h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--text-main);
+            text-align: center;
+            font-weight: 800;
+        }
+
+        .profile-card > p {
+            color: var(--text-muted);
+            margin-bottom: 32px;
+            line-height: 1.7;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 18px;
+            background: var(--surface-light);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.15);
+        }
+
+        #profile-status {
+            text-align: center;
+            margin-top: 16px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 480px) {
+            .profile-card {
+                padding: 32px 24px;
+                margin: 0 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container nav-content">
+            <a href="/" class="logo-link">
+                <img src="/uploads/logo.png" alt="PT MODS">
+                <span class="logo-text">PT <span class="highlight">MODS</span></span>
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="/">Início</a></li>
+                <li id="roblox-auth-container"></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container section">
+        <div class="profile-container">
+            <div class="profile-card">
+                <h2>⚙️ O Meu Perfil</h2>
+                <p>Preenche os teus dados de contacto. Assim, quando abrires um ticket para comprar com dinheiro, sabemos logo para onde enviar!</p>
+                
+                <form id="profile-form">
+                    <div class="form-group">
+                        <label>Email de Contacto</label>
+                        <input type="email" id="profile-email" placeholder="O teu melhor email">
+                    </div>
+                    <div class="form-group">
+                        <label>Username do Discord</label>
+                        <input type="text" id="profile-discord" placeholder="Ex: Nome#1234 ou nome">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%" id="profile-submit-btn">Guardar Perfil</button>
+                </form>
+                <div id="profile-status"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script>
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 40));
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+        hamburger.addEventListener('click', () => { hamburger.classList.toggle('active'); navLinks.classList.toggle('active'); });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchProfile();
+        });
+
+        async function fetchProfile() {
+            const token = localStorage.getItem('roblox_token');
+            if (!token) {
+                window.location.href = '/login.html';
+                return;
+            }
+
+            try {
+                const res = await fetch('/api/profile', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (res.ok) {
+                    const data = await res.json();
+                    document.getElementById('profile-email').value = data.email || '';
+                    document.getElementById('profile-discord').value = data.discord_username || '';
+                }
+            } catch (e) {
+                console.error('Erro ao carregar perfil', e);
+            }
+        }
+
+        document.getElementById('profile-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const token = localStorage.getItem('roblox_token');
+            if (!token) return;
+
+            const email = document.getElementById('profile-email').value;
+            const discord = document.getElementById('profile-discord').value;
+            const statusDiv = document.getElementById('profile-status');
+            const btn = document.getElementById('profile-submit-btn');
+
+            btn.disabled = true;
+            btn.innerText = 'A guardar...';
+            statusDiv.innerText = '';
+
+            try {
+                const res = await fetch('/api/profile', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ email: email, discord_username: discord })
+                });
+
+                const data = await res.json();
+                statusDiv.innerText = data.message || data.error;
+                statusDiv.style.color = res.ok ? 'var(--accent)' : '#ff4444';
+            } catch (error) {
+                statusDiv.innerText = 'Erro ao guardar.';
+                statusDiv.style.color = '#ff4444';
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'Guardar Perfil';
+            }
+        });
+    </script>
+</body>
+</html>

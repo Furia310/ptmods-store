@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PT MODS — Modelos Premium para Roblox</title>
+    <meta name="description" content="Os melhores e mais exclusivos modelos de Roblox em Portugal. Qualidade premium para os teus jogos.">
+    <link rel="icon" type="image/png" href="/uploads/logo.png">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container nav-content">
+            <a href="/" class="logo-link">
+                <img src="/uploads/logo.png" alt="PT MODS">
+                <span class="logo-text">PT <span class="highlight">MODS</span></span>
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#modelos">Modelos</a></li>
+                <li><a href="/sobre.html">Sobre Nós</a></li>
+                <li><a href="/termos.html">Termos</a></li>
+                <li><a href="/faq.html">FAQ</a></li>
+                <li id="roblox-auth-container">
+                    <a href="/login.html" class="btn btn-primary" style="padding: 8px 20px; font-size: 0.85rem;">Entrar com Roblox</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero" id="inicio">
+        <div class="hero-content">
+            <img src="/uploads/logo.png" alt="PT MODS Logo" class="hero-logo">
+            <h2>Eleva o teu jogo<br>ao próximo nível</h2>
+            <p>Descobre os modelos mais bem desenvolvidos para o teu servidor de Roblox. Qualidade garantida, feita por profissionais de Portugal.</p>
+            <a href="#modelos" class="btn btn-primary">Ver Modelos</a>
+        </div>
+        <div class="hero-bg-anim"></div>
+        <!-- Floating particles -->
+        <div id="particles" style="position:absolute;inset:0;z-index:1;pointer-events:none;"></div>
+    </header>
+
+    <main class="container section" id="modelos">
+        <div class="section-title">
+            <h2>Os Nossos <span>Modelos</span></h2>
+            <p>Escolhe o modelo perfeito para o teu projeto.</p>
+        </div>
+
+        <div class="models-grid" id="models-container">
+            <!-- Models will be injected here via JS -->
+            <div class="loading-spinner"></div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <img src="/uploads/logo.png" alt="PT MODS" style="height:40px;border-radius:10px;opacity:0.7;margin-bottom:8px;">
+            <p>&copy; 2026 PT MODS. Todos os direitos reservados.</p>
+            <div class="footer-links">
+                <a href="/sobre.html">Sobre Nós</a>
+                <a href="/termos.html">Termos</a>
+                <a href="/faq.html">FAQ</a>
+            </div>
+            <p class="admin-link"><a href="/admin/login.html">Painel de Administração</a></p>
+        </div>
+    </footer>
+
+    <!-- Modal para comprar com dinheiro -->
+    <div class="modal" id="ticket-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>Comprar com Dinheiro Real</h3>
+            <p>Para comprar este modelo com dinheiro real (MBWay, PayPal, etc.), preenche o teu Discord e clica em enviar. Um administrador irá contactar-te.</p>
+            <form id="ticket-form">
+                <input type="text" id="discord-username" placeholder="O teu Username do Discord (ex: Nome#1234)" required>
+                <input type="hidden" id="modal-model-name">
+                <button type="submit" class="btn btn-primary" id="modal-submit-btn" style="width:100%;">Abrir Ticket</button>
+            </form>
+            <p id="ticket-status" style="margin-top: 10px; font-weight: bold;"></p>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 40);
+        });
+
+        // Hamburger menu
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Floating particles
+        (function() {
+            const container = document.getElementById('particles');
+            if (!container) return;
+            const colors = ['rgba(230,57,70,0.3)', 'rgba(42,157,143,0.25)', 'rgba(244,162,97,0.2)', 'rgba(255,214,10,0.2)'];
+            for (let i = 0; i < 30; i++) {
+                const p = document.createElement('div');
+                const size = Math.random() * 4 + 1;
+                p.style.cssText = `
+                    position:absolute;
+                    width:${size}px;height:${size}px;
+                    background:${colors[Math.floor(Math.random()*colors.length)]};
+                    border-radius:50%;
+                    top:${Math.random()*100}%;
+                    left:${Math.random()*100}%;
+                    animation:floatOrb ${Math.random()*20+15}s ease-in-out infinite;
+                    animation-delay:${Math.random()*10}s;
+                    opacity:${Math.random()*0.5+0.3};
+                `;
+                container.appendChild(p);
+            }
+        })();
+
+        // Scroll reveal for model cards
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        // Watch for new model cards being added
+        const modelsObserver = new MutationObserver(() => {
+            document.querySelectorAll('.model-card').forEach(card => {
+                card.classList.add('reveal');
+                observer.observe(card);
+            });
+        });
+        const mc = document.getElementById('models-container');
+        if (mc) modelsObserver.observe(mc, { childList: true });
+    </script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes do Modelo | PT MODS</title>
+    <link rel="icon" type="image/png" href="/uploads/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .product-container {
+            display: flex;
+            gap: 40px;
+            margin-top: 120px;
+            min-height: 70vh;
+        }
+
+        .product-gallery {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .main-image {
+            width: 100%;
+            height: auto;
+            max-height: 450px;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-lg);
+            transition: opacity 0.3s ease;
+            background: var(--surface-solid);
+        }
+
+        .thumbnails {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .thumbnail {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 12px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: var(--transition);
+            opacity: 0.6;
+        }
+
+        .thumbnail:hover, .thumbnail.active {
+            border-color: var(--primary);
+            transform: scale(1.05);
+            box-shadow: 0 0 12px var(--primary-glow);
+            opacity: 1;
+        }
+
+        .product-details {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: var(--surface);
+            backdrop-filter: blur(16px);
+            padding: 40px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-details::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--primary), var(--secondary));
+        }
+
+        .product-details h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.2rem;
+            color: var(--text-main);
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--gold);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .product-desc {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            line-height: 1.8;
+            flex-grow: 1;
+        }
+
+        .purchase-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .purchase-actions .row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .purchase-actions .row > * {
+            flex: 1;
+        }
+
+        @media (max-width: 900px) {
+            .product-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container nav-content">
+            <a href="/" class="logo-link">
+                <img src="/uploads/logo.png" alt="PT MODS">
+                <span class="logo-text">PT <span class="highlight">MODS</span></span>
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="/">Início</a></li>
+                <li><a href="/sobre.html">Sobre Nós</a></li>
+                <li><a href="/termos.html">Termos</a></li>
+                <li><a href="/faq.html">FAQ</a></li>
+                <li id="roblox-auth-container">
+                    <a href="/login.html" class="btn btn-primary" style="padding: 8px 20px; font-size: 0.85rem;">Entrar com Roblox</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container section">
+        <div id="product-content" class="product-container">
+            <div class="loading-spinner"></div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2026 PT MODS. Todos os direitos reservados.</p>
+            <p class="admin-link"><a href="/admin/login.html">Painel de Administração</a></p>
+        </div>
+    </footer>
+
+    <!-- Modal para comprar com dinheiro -->
+    <div class="modal" id="ticket-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>Comprar com Dinheiro Real</h3>
+            <p>Para comprar com MBWay, PayPal, ou Paysafecard, clica em "Abrir Ticket". Vamos usar o Email e Discord que guardaste no teu Perfil para te contactar!</p>
+            <form id="ticket-form">
+                <input type="hidden" id="modal-model-name">
+                <button type="submit" class="btn btn-primary" id="modal-submit-btn" style="width:100%;">Abrir Ticket</button>
+            </form>
+            <p id="ticket-status" style="margin-top: 10px; font-weight: bold;"></p>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/product.js"></script>
+    <script>
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 40));
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+        hamburger.addEventListener('click', () => { hamburger.classList.toggle('active'); navLinks.classList.toggle('active'); });
+        navLinks.querySelectorAll('a').forEach(l => l.addEventListener('click', () => { hamburger.classList.remove('active'); navLinks.classList.remove('active'); }));
+    </script>
+</body>
+</html>

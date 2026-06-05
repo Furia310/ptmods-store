@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - Perguntas Frequentes | PT MODS</title>
+    <meta name="description" content="Perguntas frequentes sobre a PT MODS.">
+    <link rel="icon" type="image/png" href="/uploads/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container nav-content">
+            <a href="/" class="logo-link">
+                <img src="/uploads/logo.png" alt="PT MODS">
+                <span class="logo-text">PT <span class="highlight">MODS</span></span>
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="/">Início</a></li>
+                <li><a href="/#modelos">Modelos</a></li>
+                <li><a href="/sobre.html">Sobre Nós</a></li>
+                <li><a href="/termos.html">Termos</a></li>
+                <li><a href="/faq.html" style="color: var(--primary);">FAQ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero" style="min-height: 50vh; padding-top: 120px; padding-bottom: 60px;">
+        <div class="hero-content">
+            <h2>Perguntas <span>Frequentes</span></h2>
+            <p>Tira todas as tuas dúvidas (FAQ).</p>
+        </div>
+        <div class="hero-bg-anim"></div>
+    </header>
+
+    <main class="container section">
+        <div class="content-card">
+            
+            <div class="faq-item">
+                <div class="faq-question">1. Qual é o processo de entrega após a compra?</div>
+                <div class="faq-answer">
+                    Se optares pelo pagamento via Robux (através de T-Shirt ou Gamepass na nossa loja Roblox), basta abrires um ticket na secção de suporte do nosso servidor de Discord. Ao forneceres a prova de compra, um membro da nossa equipa enviará o ficheiro correspondente e conceder-te-á o cargo de cliente, permitindo-te obter o ficheiro através do nosso bot oficial usando o comando <code>/dar_produto</code>.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">2. Quais são os métodos de pagamento alternativos (Moeda Real)?</div>
+                <div class="faq-answer">
+                    Aceitamos pagamentos diretos e seguros em euros! Para utilizares métodos como MBWay, PayPal ou Paysafecard, deves clicar na opção "Abrir Ticket" na página de detalhes do modelo que pretendes. A nossa equipa de vendas fornecerá todas as instruções no canal de suporte privado no Discord.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">3. Os modelos incluem scripts funcionais?</div>
+                <div class="faq-answer">
+                    A inclusão de scripts varia de produto para produto. Aconselhamos a leitura atenta da descrição na página individual de cada modelo. Uma grande parte do nosso catálogo automóvel inclui sistemas de iluminação (ELS) e funcionalidades básicas (portas, chassis). Caso necessites de scripts exclusivos ou funcionalidades avançadas à medida, oferecemos serviços de programação sob encomenda no nosso Discord.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">4. O modelo apresenta um erro no Roblox Studio. Como devo proceder?</div>
+                <div class="faq-answer">
+                    A qualidade é a nossa garantia. Se encontrares algum bug ou erro no funcionamento padrão de um modelo (sem alterações prévias), abre imediatamente um ticket de "Suporte Técnico" no nosso Discord, acompanhado de capturas de ecrã (screenshots) do erro na consola (F9). Os nossos Developers analisarão o problema com urgência e fornecerão a devida atualização ou correção gratuitamente.
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2026 PT MODS. Todos os direitos reservados.</p>
+            <div class="footer-links">
+                <a href="/sobre.html">Sobre Nós</a>
+                <a href="/termos.html">Termos</a>
+                <a href="/faq.html">FAQ</a>
+            </div>
+            <p class="admin-link"><a href="/admin/login.html">Painel de Administração</a></p>
+        </div>
+    </footer>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 40));
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+        hamburger.addEventListener('click', () => { hamburger.classList.toggle('active'); navLinks.classList.toggle('active'); });
+        navLinks.querySelectorAll('a').forEach(l => l.addEventListener('click', () => { hamburger.classList.remove('active'); navLinks.classList.remove('active'); }));
+    </script>
+</body>
+</html>

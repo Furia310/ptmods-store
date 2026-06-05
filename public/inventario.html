@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O Meu Inventário | PT MODS</title>
+    <link rel="icon" type="image/png" href="/uploads/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .inventory-header {
+            text-align: center;
+            margin: 120px 0 50px 0;
+        }
+
+        .inventory-header h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--text-main);
+            font-weight: 800;
+        }
+
+        .inventory-header h1 span {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .inventory-header p {
+            color: var(--text-muted);
+            margin-top: 12px;
+        }
+
+        .inventory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 32px;
+            margin-bottom: 100px;
+        }
+
+        .inv-card {
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .inv-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--primary), var(--secondary));
+            z-index: 5;
+        }
+
+        .inv-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--border-hover);
+        }
+
+        .inv-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .inv-info {
+            padding: 24px;
+            text-align: center;
+        }
+
+        .inv-info h3 {
+            font-family: 'Outfit', sans-serif;
+            color: var(--text-main);
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .btn-download-inv {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark)) !important;
+            color: #fff !important;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-download-inv:hover {
+            transform: translateY(-2px) scale(1.02) !important;
+            box-shadow: 0 8px 24px var(--primary-glow) !important;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container nav-content">
+            <a href="/" class="logo-link">
+                <img src="/uploads/logo.png" alt="PT MODS">
+                <span class="logo-text">PT <span class="highlight">MODS</span></span>
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="/">Início</a></li>
+                <li id="roblox-auth-container"></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="inventory-header">
+            <h1>🎒 O Meu <span>Inventário</span></h1>
+            <p>Todos os modelos que compraste estão guardados aqui para sempre.</p>
+        </div>
+
+        <div class="inventory-grid" id="inventory-container">
+            <div class="loading-spinner"></div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2026 PT MODS. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 40));
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+        hamburger.addEventListener('click', () => { hamburger.classList.toggle('active'); navLinks.classList.toggle('active'); });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchInventory();
+        });
+
+        async function fetchInventory() {
+            const robloxToken = localStorage.getItem('roblox_token');
+            const customerToken = localStorage.getItem('customer_token');
+            const token = robloxToken || customerToken;
+
+            const container = document.getElementById('inventory-container');
+
+            if (!token) {
+                window.location.href = '/login.html';
+                return;
+            }
+
+            try {
+                const res = await fetch('/api/user/purchases', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (res.ok) {
+                    const models = await res.json();
+                    container.innerHTML = '';
+
+                    if (models.length === 0) {
+                        container.innerHTML = '<h3 style="text-align:center; grid-column: 1/-1; color: var(--text-muted);">Ainda não tens produtos no teu inventário.</h3>';
+                        return;
+                    }
+
+                    models.forEach(m => {
+                        const img = m.image_url || 'https://via.placeholder.com/300x200?text=Sem+Imagem';
+                        const card = document.createElement('div');
+                        card.className = 'inv-card';
+                        card.innerHTML = `
+                            <img src="${img}" alt="${m.name}">
+                            <div class="inv-info">
+                                <h3>${m.name}</h3>
+                                <button class="btn btn-download-inv" onclick="downloadItem(${m.id}, this)">📥 Fazer Download</button>
+                            </div>
+                        `;
+                        container.appendChild(card);
+                    });
+                } else {
+                    container.innerHTML = '<h3 style="text-align:center; color: var(--primary);">Sessão expirada. Faz login novamente.</h3>';
+                }
+            } catch (e) {
+                container.innerHTML = '<h3 style="text-align:center; color: var(--primary);">Erro ao carregar inventário.</h3>';
+            }
+        }
+
+        async function downloadItem(modelId, btn) {
+            const robloxToken = localStorage.getItem('roblox_token');
+            const customerToken = localStorage.getItem('customer_token');
+            const token = robloxToken || customerToken;
+
+            const originalText = btn.innerText;
+            btn.innerText = 'A transferir...';
+            btn.disabled = true;
+
+            try {
+                const res = await fetch(`/api/user/download/${modelId}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (res.ok) {
+                    const blob = await res.blob();
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.style.display = 'none';
+                    a.href = url;
+                    
+                    const contentDisposition = res.headers.get('Content-Disposition');
+                    let filename = 'modelo.rbxm';
+                    if (contentDisposition && contentDisposition.indexOf('attachment') !== -1) {
+                        const regex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+                        const matches = regex.exec(contentDisposition);
+                        if (matches != null && matches[1]) filename = matches[1].replace(/['"]/g, '');
+                    }
+                    
+                    a.download = filename;
+                    document.body.appendChild(a);
+                    a.click();
+                    window.URL.revokeObjectURL(url);
+                } else {
+                    alert('Erro ao transferir: Não tens este modelo.');
+                }
+            } catch (e) {
+                alert('Erro de conexão.');
+            } finally {
+                btn.innerText = originalText;
+                btn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>
